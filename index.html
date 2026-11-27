@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shepherd's Cube</title>
+
+    <!-- Relative paths support GitHub Pages project sites. -->
+    <link rel="stylesheet" href="style.css">
+    <script src="solver.js" defer></script>
+</head>
+<body>
+    <main>
+        <!-- Page introduction -->
+        <header>
+            <p class="eyebrow">INTERACTIVE PUZZLE</p>
+            <h1>Shepherd's Cube</h1>
+            <p>Scramble the cube and watch the solver return every sticker
+                to its original position and orientation.</p>
+        </header>
+
+        <!-- 3D display: scene provides perspective, view controls orbit,
+             and cube contains the 96 stickers created by JavaScript. -->
+        <section class="stage" aria-label="Interactive three-dimensional cube">
+            <div id="scene">
+                <div id="view">
+                    <div id="cube"></div>
+                </div>
+            </div>
+            <p class="hint">Drag the cube to orbit · Arrow keys also rotate the view</p>
+        </section>
+
+        <section class="controls" aria-label="Cube controls">
+            <!-- Scramble and solve are enabled when the database is ready. -->
+            <div class="buttons">
+                <button id="scramble" type="button" disabled>Random scramble</button>
+                <button id="solve" type="button" disabled>Solve</button>
+                <button id="reset" type="button">Reset</button>
+            </div>
+
+            <!-- Duration per move; reversed direction makes right faster. -->
+            <label for="speed">
+                Animation speed
+                <output id="speedValue" for="speed">350 ms</output>
+            </label>
+            <input id="speed" type="range" min="80" max="900"
+                   value="350" step="10" dir="rtl">
+
+            <!-- Initialization, search and playback feedback. -->
+            <p id="status" role="status">Initializing solver…</p>
+            <p id="stats" aria-live="polite"></p>
+
+            <!-- JavaScript updates the move sequences during playback. -->
+            <div class="moves">
+                <h2>Scramble</h2>
+                <p id="scrambleText">—</p>
+                <h2>Solution</h2>
+                <p id="solutionText">—</p>
+            </div>
+
+            <p class="note">
+                <strong>Move notation:</strong> U, R and F represent the upper,
+                right and front faces. A prime (′) indicates a counterclockwise
+                quarter-turn, while 2 indicates a half-turn.
+                <br><br>
+                The solver uses a precomputed corner database to search for
+                solutions. If the database is unavailable, it is generated
+                automatically and saved in the browser.
+            </p>
+        </section>
+    </main>
+</body>
+</html>

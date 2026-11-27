@@ -1,0 +1,192 @@
+/* 1. Theme and page layout */
+:root {
+    color-scheme: dark;
+    font-family: system-ui, sans-serif;
+    --page: #10151e;
+    --text: #edf2fa;
+    --muted: #aab8cb;
+    --border: #344155;
+    --accent: #8de3ba;
+    /* Must match the 48px sticker pitch in solver.js. */
+    --sticker-size: 48px;
+    background: var(--page);
+    color: var(--text);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+main {
+    max-width: 760px;
+    margin: auto;
+    padding: 28px 20px;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(28px, 5vw, 44px);
+    letter-spacing: -.04em;
+}
+
+header p, .hint, h2, .note { color: var(--muted); }
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .18em;
+}
+
+/* 2. Cube scene and 3D geometry */
+.stage {
+    background: radial-gradient(ellipse, #29394c, #151d29 72%);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+/* Perspective is applied to the scene, not individual stickers. */
+#scene {
+    height: 340px;
+    perspective: 850px;
+    display: grid;
+    place-items: center;
+    touch-action: none;
+    cursor: grab;
+}
+
+#scene:active { cursor: grabbing; }
+
+/* Preserve depth through every nested container during layer turns. */
+#view, #cube, .turn-layer {
+    position: relative;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+}
+
+.turn-layer {
+    position: absolute;
+    inset: 0 auto auto 0;
+}
+
+/* Center each sticker on its origin; the dark border forms the gaps. */
+.sticker {
+    position: absolute;
+    width: var(--sticker-size);
+    height: var(--sticker-size);
+    left: calc(var(--sticker-size) / -2);
+    top: calc(var(--sticker-size) / -2);
+    display: grid;
+    place-items: center;
+    border: 3px solid #101217;
+    border-radius: 7px;
+    background: #e9e8e4;
+    color: #151923;
+    font-size: 29px;
+    font-weight: 800;
+    backface-visibility: hidden;
+    user-select: none;
+    box-shadow: inset 0 0 0 1px #ffffff35;
+}
+
+.hint {
+    margin: 0 0 16px;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* 3. Controls and animation speed */
+.controls {
+    margin-top: 18px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: #192230;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+button {
+    padding: 12px 18px;
+    border: 1px solid #52647a;
+    border-radius: 9px;
+    background: #29384a;
+    color: inherit;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+#solve {
+    background: var(--accent);
+    color: #10271e;
+    border-color: transparent;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+button:focus-visible, input:focus-visible {
+    outline: 3px solid #91c7ff;
+    outline-offset: 3px;
+}
+
+label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+}
+
+/* 4. Solver feedback and move playback */
+#status {
+    font-weight: 650;
+    color: var(--accent);
+}
+
+.moves { border-top: 1px solid var(--border); }
+
+h2 {
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.moves p {
+    margin-top: 0;
+    font-family: ui-monospace, monospace;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* Highlight the active move and dim completed moves. */
+.current {
+    padding: 2px;
+    border-radius: 3px;
+    color: var(--page);
+    background: var(--accent);
+}
+
+.done { color: #8190a4; }
+
+.note {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* 5. Compact layout for narrow screens */
+@media (max-width: 420px) {
+    #scene { height: 290px; }
+    #view { scale: .82; }
+    button { padding: 10px 12px; }
+}

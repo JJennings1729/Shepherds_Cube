@@ -1,0 +1,150 @@
+{
+    "version": 2,
+    "description": "Compressed diversified Shepherd's Cube corner database",
+    "byteOrder": "little-endian",
+    "referenceCorner": "DBL",
+    "cornerCount": 3674160,
+    "cornerPermutationCount": 5040,
+    "cornerOrientationCount": 729,
+    "encodedWingCount": 92897280,
+    "cornerPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+    ],
+    "movableEdgePositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        11
+    ],
+    "moveNames": [
+        "U",
+        "U2",
+        "U'",
+        "R",
+        "R2",
+        "R'",
+        "F",
+        "F2",
+        "F'"
+    ],
+    "permutationConvention": "destination-to-source",
+    "cornerEncoding": "permutationRank * 729 + orientationRank",
+    "wingEncoding": "permutationRank * 256 + orientationBits",
+    "transformationEncoding": {
+        "orientationBits": [
+            0,
+            7
+        ],
+        "compressedPermutationBits": [
+            8,
+            25
+        ],
+        "centerBits": [
+            26,
+            31
+        ],
+        "permutationCompression": "floor(permutationRank / 2)",
+        "parityRestoration": "rank = 2 * pair + (parity(2 * pair) XOR cornerParity)",
+        "centerEncoding": "U bits 0-1, R bits 2-3, F bits 4-5",
+        "direction": "forward corner-solving transformation"
+    },
+    "parentEncoding": {
+        "moveBits": [
+            0,
+            3
+        ],
+        "distanceBits": [
+            4,
+            7
+        ],
+        "solvedParent": 15
+    },
+    "loopCount": 1024,
+    "loopIndexBits": 10,
+    "loopIndexEncoding": "Consecutive packed values, least-significant bits first",
+    "edgeTransitionStride": 9,
+    "primaryBytes": 23089174,
+    "optionalBytes": 13066560,
+    "totalBinaryBytes": 36155734,
+    "configuration": {
+        "loops": 1024,
+        "pool": 8192,
+        "walk": 20,
+        "seed": 123456789,
+        "edgeMoves": 9,
+        "saveTransitions": true
+    },
+    "files": {
+        "transform.u32": {
+            "bytes": 14696640,
+            "elements": 3674160,
+            "type": "Uint32Array",
+            "optional": false
+        },
+        "parent_distance.u8": {
+            "bytes": 3674160,
+            "elements": 3674160,
+            "type": "Uint8Array",
+            "optional": false
+        },
+        "selected_loop_packed.u32": {
+            "bytes": 4592700,
+            "elements": 1148175,
+            "type": "Uint32Array",
+            "optional": false
+        },
+        "loop_offsets.u32": {
+            "bytes": 4100,
+            "elements": 1025,
+            "type": "Uint32Array",
+            "optional": false
+        },
+        "loop_moves.u8": {
+            "bytes": 17732,
+            "elements": 17732,
+            "type": "Uint8Array",
+            "optional": false
+        },
+        "corner_perm_move.u16": {
+            "bytes": 90720,
+            "elements": 45360,
+            "type": "Uint16Array",
+            "optional": false
+        },
+        "corner_ori_move.u16": {
+            "bytes": 13122,
+            "elements": 6561,
+            "type": "Uint16Array",
+            "optional": false
+        },
+        "edge_perm_move.u32": {
+            "bytes": 13063680,
+            "elements": 3265920,
+            "type": "Uint32Array",
+            "optional": true
+        },
+        "edge_ori_move.u8": {
+            "bytes": 2304,
+            "elements": 2304,
+            "type": "Uint8Array",
+            "optional": true
+        },
+        "center_move.u8": {
+            "bytes": 576,
+            "elements": 576,
+            "type": "Uint8Array",
+            "optional": true
+        }
+    }
+}
