@@ -1674,42 +1674,56 @@ function initializeInterface() {
     //
     // ========================================================================
 
+
+
+    // Traditional Shepherd's Cube arrow arrangement.
+    //
+    // CSS coordinates:
+    //     +X = right
+    //     +Y = down
+    //     +Z = front
+    //
+    // Arrows follow two cycles:
+    //
+    //     U -> L -> F -> U
+    //     D -> R -> B -> D
+
     const FACES = {
 
         U: {
             axis: 1,
             side: -1,
-            up: [1, 0, 0]
+            up: [-1, 0, 0]
         },
 
         D: {
             axis: 1,
             side: 1,
-            up: [-1, 0, 0]
+            up: [1, 0, 0]
         },
 
         F: {
             axis: 2,
             side: 1,
-            up: [1, 0, 0]
+            up: [0, -1, 0]
         },
 
         B: {
             axis: 2,
             side: -1,
-            up: [-1, 0, 0]
+            up: [0, 1, 0]
         },
 
         R: {
             axis: 0,
             side: 1,
-            up: [0, -1, 0]
+            up: [0, 0, -1]
         },
 
         L: {
             axis: 0,
             side: -1,
-            up: [0, 1, 0]
+            up: [0, 0, 1]
         }
     };
 
